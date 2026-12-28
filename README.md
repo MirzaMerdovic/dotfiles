@@ -40,6 +40,7 @@ The repository includes configuration for:
 - systemd user services
 - Claude Code
 - Codex
+- OpenCode (global instructions and skill only)
 - zoxide
 
 Bash completions are generated from the installed binary at shell start, by a snippet in `~/.bashrc.d`. No completion script is committed. A committed script is a copy that drifts from the CLI it completes.
@@ -553,7 +554,7 @@ Kitty uses JetBrains Mono. `.chezmoiexternal.toml` declares the font. `chezmoi a
 
 The entry pins the archive URL and its SHA-256 checksum. `chezmoi apply` fails when the downloaded archive does not match the checksum. JetBrains publishes no checksum for the archive. The pinned value is the hash of the archive when it was pinned.
 
-The entry in `.chezmoiexternal.toml` writes below `~/.local/share`. `private_dot_local/private_share/.keep` declares `~/.local/share` with mode `0700`. It MUST NOT be removed. Without it, chezmoi treats `~/.local/share` as a parent directory of the external and changes its mode to `0755`.
+Both entries in `.chezmoiexternal.toml` write below `~/.local/share`. `private_dot_local/private_share/.keep` declares `~/.local/share` with mode `0700`. It MUST NOT be removed. Without it, chezmoi treats `~/.local/share` as a parent directory of the externals and changes its mode to `0755`.
 
 Update the font:
 
@@ -576,9 +577,23 @@ Claude's default engineering persona is stored in:
 ~/.claude/output-styles/pragmatic-engineer.md
 ```
 
-The `doc-maintenance` skill comes from the [haddock](https://github.com/throw-if-null/haddock) Claude Code plugin. `dot_claude/modify_settings.json` adds the `throw-if-null` marketplace at a tagged `ref` and enables `haddock@throw-if-null`.
+The `doc-maintenance` skill comes from the [haddock](https://github.com/throw-if-null/haddock) repository:
 
-To update the plugin, change `ref`, run `chezmoi apply`, then run `claude plugin marketplace update throw-if-null` and `claude plugin update haddock@throw-if-null`.
+- Claude Code uses the haddock plugin. `dot_claude/modify_settings.json` adds the `throw-if-null` marketplace at a tagged `ref` and enables `haddock@throw-if-null`.
+- OpenCode uses the release archive. `.chezmoiexternal.toml` downloads the same tag to `~/.local/share/haddock`, and `~/.agents/skills/doc-maintenance` is a symlink into it. `~/.config/opencode/opencode.json` adds the haddock primer to `instructions`.
+
+Codex also reads `~/.agents/skills`, so it lists the skill. It does not load the primer.
+
+Update haddock:
+
+1. Set `ref` in `dot_claude/modify_settings.json` to the new tag.
+2. Set the tag in the `url` of the haddock entry in `.chezmoiexternal.toml`.
+3. Compute the checksum with `curl -fsSL <url> | sha256sum`, and set `checksum.sha256` to the result.
+4. Run `chezmoi apply`.
+5. Run `claude plugin marketplace update throw-if-null`.
+6. Run `claude plugin update haddock@throw-if-null`.
+
+OpenCode reads `~/.claude/CLAUDE.md` when `~/.config/opencode/AGENTS.md` does not exist. The repository does not manage an `AGENTS.md` for OpenCode, so both agents use the same global instructions.
 
 Global Codex instructions are stored in:
 
@@ -586,11 +601,13 @@ Global Codex instructions are stored in:
 ~/.codex/AGENTS.md
 ```
 
-Both agents use a shared Git safety guard under:
+Claude Code and Codex use a shared Git safety guard under:
 
 ```text
 ~/.local/libexec/agent-guards/
 ```
+
+OpenCode does not run the guard. In OpenCode, only the global instructions and the remote repository rules prevent a push to remote `main`.
 
 The agents:
 

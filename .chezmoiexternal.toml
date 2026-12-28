@@ -6,3 +6,13 @@ checksum.sha256 = "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7
 exact = true
 stripComponents = 2
 include = ["fonts/variable/*.ttf"]
+
+# The doc-maintenance skill and its primer for OpenCode. See "AI Coding Agents" in
+# README.md. Keep the tag identical to the haddock `ref` in dot_claude/modify_settings.json.
+[".local/share/haddock"]
+type = "archive"
+url = "https://github.com/throw-if-null/haddock/archive/refs/tags/v0.6.0.tar.gz"
+checksum.sha256 = "f2ac4ddca5cacdc64569ffff3ac1c295f8efcbe49c9abbe59ffb155d0be026f0"
+exact = true
+stripComponents = 1
+include = ["*/skills/**", "*/snippets/**"]

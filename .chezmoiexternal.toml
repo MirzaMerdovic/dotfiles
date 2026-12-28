@@ -11,8 +11,8 @@ include = ["fonts/variable/*.ttf"]
 # README.md. Keep the tag identical to the haddock `ref` in dot_claude/modify_settings.json.
 [".local/share/haddock"]
 type = "archive"
-url = "https://github.com/throw-if-null/haddock/archive/refs/tags/v0.6.0.tar.gz"
-checksum.sha256 = "f2ac4ddca5cacdc64569ffff3ac1c295f8efcbe49c9abbe59ffb155d0be026f0"
+url = "https://github.com/throw-if-null/haddock/archive/refs/tags/v0.7.0.tar.gz"
+checksum.sha256 = "15406741eb9ef759112234ce1e144ab74e0a9474c2627f555b1848f4195ad6b8"
 exact = true
 stripComponents = 1
 include = ["*/skills/**", "*/snippets/**"]

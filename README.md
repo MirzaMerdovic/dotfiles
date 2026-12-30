@@ -584,13 +584,13 @@ The `doc-maintenance` skill comes from the [haddock](https://github.com/throw-if
 
 Codex also reads `~/.agents/skills`, so it lists the skill. It does not load the primer.
 
-Update haddock:
+https://github.com/throw-if-null/haddockUpdate haddock:
 
 1. Set `ref` in `dot_claude/modify_settings.json` to the new tag.
 2. Set the tag in the `url` of the haddock entry in `.chezmoiexternal.toml`.
 3. Compute the checksum with `curl -fsSL <url> | sha256sum`, and set `checksum.sha256` to the result.
 4. Run `chezmoi apply`.
-5. Run `claude plugin marketplace add throw-if-null/haddock@<tag>`. Claude Code ignores the marketplace when its registered `ref` differs from the `ref` in `~/.claude/settings.json`, and `marketplace update` then fails.
+5. Run `claude plugin marketplace add throw-if-null/haddock@<tag>`. Claude Code records the marketplace source separately from `settings.json`, and ignores the marketplace while the two differ. `claude plugin marketplace update` does not change the recorded tag.
 6. Run `claude plugin update haddock@throw-if-null`.
 
 OpenCode reads `~/.claude/CLAUDE.md` when `~/.config/opencode/AGENTS.md` does not exist. The repository does not manage an `AGENTS.md` for OpenCode, so both agents use the same global instructions.
